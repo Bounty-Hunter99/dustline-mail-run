@@ -1,0 +1,11 @@
+/* DUSTLINE COURIER — full-frame canvas, letterboxed, no page chrome. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; background: #0b0e12; overflow: hidden; }
+#wrap {
+  height: 100%; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #241610 0%, #0b0e12 70%);
+}
+canvas {
+  width: min(100vw, 177.78vh); height: min(56.25vw, 100vh);
+  display: block; touch-action: none; cursor: crosshair;
+}

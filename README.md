@@ -1,33 +1,31 @@
-# Dustline Courier — Canyon Mail Run
+# Dustline — dust cuts your power 96% to 57%
 
 [![make.fun · best-flight-game-20261220-1200](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
 [![rank](https://make.fun/badge/best-flight-game-20261220-1200/Bounty-Hunter99/dustline-mail-run/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
 [![reward](https://make.fun/badge/best-flight-game-20261220-1200/Bounty-Hunter99/dustline-mail-run/reward.svg)](https://make.fun/bounty/best-flight-game-20261220-1200?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261220-1200)
 
-DROP MAIL, STALL FALLS. A yellow Jenny biplane, a canyon full of
-sunset, and a dust wall closing behind you. Thread 8 rings low
-over Red Canyon, drop the mail at the mesa — every 18 kg sack
-aboard raises your stall 4 kt, so dropping it buys climb — make
-the call when the wall hits, then put her down on runway 27.
+Dust cuts your power 96% to 57%: punch low through the wall or
+climb over it. 9 sorties × 5 stops × 3 airframes × 4 winds =
+540 routes.
 
-## The game
+Fly the Kestrel DS-16 mail biplane down Red Canyon. Every second
+in the dust band chokes the intake filter: filter 58% means power
+68% and cylinder heads at 292C. When the wall closes at 0:38 the
+call is yours — 1 PUNCH LOW, 38 seconds in the dust, filter
+58→81%, power 68→57%, home 3:39, burn 6 kg; or 2 CLIMB OVER to
+2,600 ft, filter holds at 58%, home 4:47, burn 11 kg, mail late.
+Fuel 49/160 kg against an 18 kg bingo guards the way home on the
+map's gold arc. Drop mail and the stall falls with the weight.
+Land on runway 27 at 62 kt, stall 45, margin 17 — or go around.
+The debrief recorder reads the whole sortie back, filter, power,
+CHT and speed, and pays out 26,120 line by line. The hangar sells
+the next sortie: 3 airframes, refits that buy back the filter,
+turnaround minutes are money.
 
-- **Chase + cockpit views**: shaded biplane over layered canyon
-  terrain; first-person cockpit with lit gauges, the ring and the
-  dust wall through the windscreen. `C` swaps camera.
-- **Mail is weight**: 2 sacks aboard, stall 48 kt; drop 1 and the
-  stall falls to 44 with +140 fpm climb and lower fuel burn.
-- **The dust-wall decision**: at 0:38 — `1` PUSH ON low
-  (+900, −9 fuel, home 3:39) or `2` DIVERT HIGH (+300, safe,
-  home 4:47).
-- **Full HUD**: speed, altitude and heading tapes, mission
-  checklist with rewards, canyon map, airframe/fuel, radio,
-  approach panel, 10 lit dials along the bottom.
-- **Campaign**: 9 sorties, 5 stops, 3 aircraft, 4 winds —
-  540 routes — hangar briefing, refits and a logbook debrief
-  that pays out every line to 26,480.
-- **Fly it**: WASD pitch/roll, SHIFT throttle, SPACE drop mail,
-  F flaps, G gear, B boost, T trim, P photo, R restart.
+## Fly it
 
-Open `game/index.html` in a desktop browser, or run `node serve.ts`.
-No network, no build step.
+WASD pitch and roll, SPACE drop mail, 1/2 take the decision,
+ENTER next phase, drag the stick, gamepad and touch supported.
+Open `game/index.html` in a desktop browser, or run
+`node serve.ts`. No network, no build step, no image files:
+59 source files draw the whole frame on canvas.

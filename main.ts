@@ -19,13 +19,13 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
-// Dustline Courier entrypoint: canyon mail run in a yellow biplane —
-// 8 rings low, mail sacks that raise the stall until dropped, the
-// dust-wall call (push on low or divert high), runway 27 landing,
-// chase + cockpit cameras, hangar briefing and logbook debrief.
-const dustlineTitle = 'Dustline Courier — Canyon Mail Run · Drop Mail, Stall Falls';
-const dustlinePromise = 'Beat the dust wall to runway 27 with the mail aboard.';
-const dustlineCall = 'Wall at 0:38: 1 push on low, 2 divert high.';
+// Dustline entrypoint: dust ingestion cuts engine power in the
+// Kestrel DS-16 mail biplane — filter 58% to 81% drops power 68%
+// to 57%, punch low through the wall or climb over it, runway 27
+// landing, recorder debrief and hangar refits.
+const dustlineTitle = 'Dustline — dust cuts your power 96% to 57%: punch low through the wall or climb over it';
+const dustlinePromise = '9 sorties x 5 stops x 3 airframes x 4 winds = 540 routes.';
+const dustlineCall = 'Wall at 0:38: 1 punch low home 3:39, 2 climb over home 4:47.';
 console.log(`Handing in ${dustlineTitle}`);
 console.log(dustlineCall);
 console.log(dustlinePromise);
