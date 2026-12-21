@@ -24,6 +24,8 @@ DL.drawTrain = (railY = 508) => {
       x.beginPath(); x.moveTo(cx + i * 13, railY - 30);
       x.lineTo(cx + i * 13, railY - 4); x.stroke();
     }
+    DL.glowDot(cx + 12, railY - 18, 3.4, 'rgba(255,205,120,.9)', 3);
+    DL.glowDot(cx + 38, railY - 18, 3.4, 'rgba(255,205,120,.9)', 3);
     x.fillStyle = '#ffd98a'; // lit slit windows
     x.fillRect(cx + 8, railY - 22, 9, 7); x.fillRect(cx + 34, railY - 22, 9, 7);
     if (label) DL.txt(label, cx + 26, railY - 8, 8.5, '#f7ecd4', 'center', 900);
@@ -60,11 +62,13 @@ DL.drawTrain = (railY = 508) => {
   x.moveTo(lx + 46, railY - 4); x.lineTo(lx + 64, railY - 1);
   x.lineTo(lx + 46, railY - 20); x.closePath();
   x.fillStyle = '#c2542a'; x.fill();
-  DL.glowDot(lx + 50, railY - 24, 4.4, 'rgba(255,230,170,.98)', 4.4);
+  DL.glowDot(lx + 50, railY - 24, 5.6, 'rgba(255,230,170,.98)', 5.2);
   x.fillStyle = '#232a30';
   [lx - 12, lx + 12, lx + 36].forEach((wx, i) => {
     x.beginPath(); x.arc(wx, railY - 2, i === 1 ? 8 : 6, 0, 7); x.fill();
     x.beginPath(); x.arc(wx, railY - 2, 2.6, 0, 7);
     x.fillStyle = '#c9d4dc'; x.fill(); x.fillStyle = '#232a30';
   });
+  DL.rr(lx - 28, railY - 60, 124, 16, 5); x.fillStyle = 'rgba(10,22,38,.82)'; x.fill();
+  DL.txt('RED MESA FREIGHT', lx + 34, railY - 48, 8.5, '#f7ecd4', 'center', 900);
 };

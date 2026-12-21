@@ -7,12 +7,12 @@ DL.drawRing = (cx, cy, r) => {
   halo.addColorStop(0, 'rgba(255,190,110,.16)');
   halo.addColorStop(1, 'rgba(255,190,110,0)');
   x.fillStyle = halo; x.fillRect(cx - r * 1.5, cy - r * 1.5, r * 3, r * 3);
-  DL.txt(`RING ${DL.S.ring}/${DL.S.rings} - DEAD CENTRE +400`, cx, cy - r - 14,
-    13, DL.C.amber, 'center', 900);
+  DL.pill(cx - 104, cy - r - 30, 208, 22, 'rgba(10,22,38,.88)',
+    `RING ${DL.S.ring}/${DL.S.rings} - DEAD CENTRE +400`, DL.C.amber, 12.5);
   for (let i = 0; i < 24; i++) {
     const a0 = i / 24 * Math.PI * 2, a1 = a0 + Math.PI * 2 / 24 * 0.82;
     x.beginPath(); x.arc(cx, cy, r, a0, a1);
-    x.strokeStyle = i % 2 ? '#f3e3c2' : '#ff7a3c'; x.lineWidth = 13; x.stroke();
+    x.strokeStyle = i % 2 ? '#f7e8c8' : '#ff6a26'; x.lineWidth = 14; x.stroke();
     x.beginPath(); x.arc(cx, cy, r - 5, a0, a1);
     x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 2.4; x.stroke();
   }

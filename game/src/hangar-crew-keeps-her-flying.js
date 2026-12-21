@@ -86,7 +86,7 @@ DL.drawHangarProps = () => {
     x.moveTo(a + w, b - h); x.lineTo(a, b); x.stroke();
     if (label) DL.txt(label, a + w / 2, b - h / 2 + 4, label.length > 4 ? 9 : 11, '#f7ecd4', 'center', 900);
   };
-  crate(132, 556, 56, 46, 'MAIL'); crate(192, 556, 56, 46, '');
+  crate(132, 556, 56, 46, 'MAIL'); crate(192, 556, 56, 46, '54 KG');
   crate(162, 510, 56, 44, 'FRAGILE'); crate(126, 510, 34, 34, '');
   // barrels with ribs and a funnel
   [[268, '#c2542a'], [300, '#15917b']].forEach(([a, c]) => {
@@ -95,6 +95,7 @@ DL.drawHangarProps = () => {
     [514, 528, 542].forEach((y) => { x.beginPath(); x.moveTo(a, y); x.lineTo(a + 30, y); x.stroke(); });
     x.fillStyle = 'rgba(255,255,255,.22)'; x.fillRect(a + 4, 504, 6, 50);
   });
+  DL.txt('OIL', 283, 492, 10.5, '#37424e', 'center', 900);
   // tool cart with drawers and a lamp
   DL.rr(596, 500, 64, 46, 6); x.fillStyle = '#a83a2c'; x.fill();
   x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 1.8;
@@ -130,7 +131,7 @@ DL.drawHangarProps = () => {
   });
   crate(150, 420, 40, 34, ''); crate(196, 420, 40, 34, 'DS-16');
   // poster + route map pinned right of the arch crown
-  x.save(); x.translate(176, 278); x.rotate(-0.035);
+  x.save(); x.translate(190, 282); x.rotate(-0.035);
   x.fillStyle = '#f7ecd4'; x.fillRect(-46, -58, 92, 116);
   x.fillStyle = '#c2542a'; x.fillRect(-46, -58, 92, 30);
   DL.txt('FLY THE', 0, -40, 14, '#f7ecd4', 'center', 900);
@@ -143,7 +144,7 @@ DL.drawHangarProps = () => {
   // bunting flags across the upper arch
   const flagCols = ['#ff7a3c', '#ffc23d', '#15917b', '#f7ecd4', '#4db8e8'];
   for (let i = 0; i < 11; i++) {
-    const u = i / 10, px = 308 + u * 400;
+    const u = i / 10, px = 238 + u * 470;
     const py = 212 + Math.sin(u * Math.PI) * 34;
     x.beginPath(); x.moveTo(px - 13, py); x.lineTo(px + 13, py);
     x.lineTo(px, py + 20); x.closePath();
@@ -152,7 +153,7 @@ DL.drawHangarProps = () => {
   x.strokeStyle = 'rgba(20,26,34,.7)'; x.lineWidth = 2;
   x.beginPath();
   for (let i = 0; i <= 20; i++) { const u = i / 20;
-    const px = 295 + u * 426, py = 210 + Math.sin(u * Math.PI) * 34;
+    const px = 225 + u * 496, py = 210 + Math.sin(u * Math.PI) * 34;
     i ? x.lineTo(px, py) : x.moveTo(px, py); }
   x.stroke();
 };

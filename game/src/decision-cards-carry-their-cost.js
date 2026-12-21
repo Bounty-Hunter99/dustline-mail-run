@@ -3,11 +3,8 @@
 DL.drawDecisions = (a, b, w) => {
   const S = DL.S;
   DL.panel(a, b, w, 148);
-  DL.txt('DECISION',
+  DL.txt(`DECISION - DUST WALL ${DL.clock(S.dustEta)} - FILTER ${Math.round(S.filter)}%`,
     a + 14, b + 24, 13, DL.C.amber, 'left', 900);
-  // v18 GLACIERMAIL chip: red urgency timer on the decision card
-  DL.pill(a + w - 166, b + 6, 158, 24, '#c62f22',
-    `WALL ${DL.clock(S.dustEta)} - DECIDE 11s`, '#ffffff', 11);
   DL.x.fillStyle = DL.C.orange; DL.x.fillRect(a, b, w, 3);
   [DL.decisionPunch, DL.decisionClimb].forEach((d, i) => {
     const y = b + 34 + i * 56, chosen = S.decision === i + 1;

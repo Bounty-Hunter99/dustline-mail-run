@@ -1,8 +1,10 @@
-// SCREEN 3/4 DEBRIEF — plek RIMELINE: recorder graph left, what-happened
-// right, crash investigator brown panel, quote bar with score pill.
-// v16: route-profile mini-map in the crash panel, GOLD stamp + medals
-// on feats, event markers on the graph, photo strip in the quote bar.
-// Score lines still sum to exactly 26,120.
+// SCREEN 3/4 RESULT MAP (v21, atas kata wok: debrief ganti result map) —
+// the flown route plotted on a parchment canyon map: outbound solid,
+// return dashed, dust wall band punched through, numbered event pins
+// locked to the same timeline/numbers as cover/landing/hangar
+// (band in 02:10 filter 34, card 04:35 filter 58 power 68, punch 04:41,
+// ridge 05:19 filter 81 power 57, sack 07:26 stall 52->48, final 09:05,
+// touchdown 11:44 sink 212 centre 2.4). Score lines sum to 26,120.
 DL.scoreLines = [
   ['Rings 8 threaded', 8000], ['Mail delivered 3 sacks', 1950],
   ['Chain x8 held', 6400], ['Dead centre x2', 700],
@@ -17,114 +19,232 @@ DL.drawDebrief = () => {
   const g = x.createLinearGradient(0, 0, 0, DL.H);
   g.addColorStop(0, '#101d30'); g.addColorStop(0.7, '#1c2436'); g.addColorStop(1, '#4a3423');
   x.fillStyle = g; x.fillRect(0, 0, DL.W, DL.H);
-  // faint canyon strata silhouette behind the panels, dusk band low
   x.fillStyle = 'rgba(122,84,58,.20)';
   x.beginPath(); x.moveTo(0, 720); x.lineTo(0, 668); x.lineTo(220, 640);
   x.lineTo(430, 668); x.lineTo(700, 636); x.lineTo(980, 666);
   x.lineTo(1280, 642); x.lineTo(1280, 720); x.closePath(); x.fill();
   DL.drawTopStrip();
-  DL.txt(`DEBRIEF - SORTIE ${S.sortie}/9 - ${DL.sortieName().toUpperCase()}`,
+  DL.txt(`RESULT MAP - SORTIE ${S.sortie}/9 - ${DL.sortieName().toUpperCase()}`,
     18, 66, 30, '#ffffff', 'left', 900);
-  DL.txt('The Dustline Run - Kestrel Flat to Red Mesa - mail delivered', 18, 90, 14, '#dfe9ee');
-  DL.panel(1002, 38, 264, 82);
-  DL.txt('LANDING GRADE', 1134, 60, 11.5, DL.C.mute, 'center', 800);
-  DL.txt('A', 1036, 106, 46, DL.C.green, 'left', 900);
-  DL.txt('812 / 1000', 1096, 92, 19, '#ffffff', 'left', 800);
-  DL.txt('MEDAL - GOLD', 1096, 112, 11.5, DL.C.amber, 'left', 800);
-  // recorder graph
-  DL.panel(14, 104, 826, 356);
-  DL.txt('FLIGHT RECORDER - FILTER / POWER / CHT / SPEED', 30, 130, 13, '#ffffff', 'left', 900);
-  x.fillStyle = 'rgba(255,150,60,.13)'; x.fillRect(185, 146, 207, 238); // dust band 02:10-05:19
-  // hatch the dust band so it reads as a hazard zone, not a flat wash
-  x.save(); x.beginPath(); x.rect(185, 146, 207, 238); x.clip();
-  x.strokeStyle = 'rgba(255,150,60,.09)'; x.lineWidth = 5;
-  for (let hx = -220; hx < 320; hx += 34) {
-    x.beginPath(); x.moveTo(185 + hx, 384); x.lineTo(185 + hx + 130, 146); x.stroke();
+  DL.txt('Kestrel Flat to Red Mesa and home - mail delivered - punch bought the clock',
+    18, 90, 14, '#dfe9ee');
+  DL.panel(1002, 34, 264, 64);
+  DL.txt('LANDING GRADE', 1134, 52, 11.5, DL.C.mute, 'center', 800);
+  DL.txt('A', 1036, 92, 38, DL.C.green, 'left', 900);
+  DL.txt('812 / 1000', 1096, 78, 19, '#ffffff', 'left', 800);
+  DL.txt('MEDAL - GOLD', 1096, 94, 11.5, DL.C.amber, 'left', 800);
+
+  // ---- the map -------------------------------------------------------
+  DL.panel(14, 104, 842, 486);
+  const mx = 26, my = 116, mw = 818, mh = 462;
+  x.save(); DL.rr(mx, my, mw, mh, 8); x.clip();
+  const mg = x.createLinearGradient(mx, my, mx + mw, my + mh);
+  mg.addColorStop(0, '#ecd3a0'); mg.addColorStop(0.55, '#dfb47c'); mg.addColorStop(1, '#c98d5a');
+  x.fillStyle = mg; x.fillRect(mx, my, mw, mh);
+  // graticule
+  x.strokeStyle = 'rgba(122,74,48,.20)'; x.lineWidth = 1;
+  for (let gx = mx + 68; gx < mx + mw; gx += 68) {
+    x.beginPath(); x.moveTo(gx, my); x.lineTo(gx, my + mh); x.stroke();
+  }
+  for (let gy = my + 66; gy < my + mh; gy += 66) {
+    x.beginPath(); x.moveTo(mx, gy); x.lineTo(mx + mw, gy); x.stroke();
+  }
+  // mesa masses with contour rings
+  const mesa = (cx, cy, rx, ry, tone) => {
+    for (let i = 3; i >= 1; i--) {
+      x.beginPath(); x.ellipse(cx, cy, rx * i / 3, ry * i / 3, -0.25, 0, 7);
+      x.fillStyle = tone; x.globalAlpha = 0.16 + (3 - i) * 0.13; x.fill();
+      x.globalAlpha = 0.55; x.strokeStyle = 'rgba(122,74,48,.55)';
+      x.lineWidth = 1.3; x.stroke(); x.globalAlpha = 1;
+    }
+  };
+  mesa(180, 210, 150, 62, '#a86436');
+  mesa(430, 170, 170, 58, '#9c5f34');
+  mesa(730, 180, 150, 66, '#a86436');
+  mesa(300, 520, 190, 58, '#9c5f34');
+  mesa(760, 520, 170, 62, '#a86436');
+  // canyon river + rail line along the floor
+  x.strokeStyle = '#3f9db0'; x.lineWidth = 7; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(mx - 10, 548);
+  x.bezierCurveTo(240, 512, 420, 566, 620, 530);
+  x.bezierCurveTo(730, 512, 800, 540, mx + mw + 10, 522); x.stroke();
+  x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(mx - 10, 545);
+  x.bezierCurveTo(240, 509, 420, 563, 620, 527);
+  x.bezierCurveTo(730, 509, 800, 537, mx + mw + 10, 519); x.stroke();
+  x.strokeStyle = '#6b4630'; x.lineWidth = 3;
+  x.beginPath(); x.moveTo(mx - 10, 574); x.lineTo(mx + mw + 10, 556); x.stroke();
+  x.lineWidth = 2;
+  for (let tx = mx + 14; tx < mx + mw; tx += 26) {
+    const ty = 574 - (tx - mx) / mw * 18;
+    x.beginPath(); x.moveTo(tx, ty - 5); x.lineTo(tx, ty + 5); x.stroke();
+  }
+  DL.txt('RED MESA FREIGHT', 560, 550, 10, '#6b4630', 'left', 900);
+  // villages: dot clusters with names, place labels on the land
+  const village = (vx, vy, name, align = 'left') => {
+    for (let i = 0; i < 7; i++) {
+      const px = vx + Math.sin(i * 2.7) * 16, py = vy + Math.cos(i * 1.9) * 9;
+      x.fillStyle = i % 2 ? '#8a5a3c' : '#f7ecd4';
+      x.fillRect(px - 3, py - 3, 6, 6);
+      x.strokeStyle = 'rgba(90,58,32,.7)'; x.lineWidth = 0.8; x.strokeRect(px - 3, py - 3, 6, 6);
+    }
+    DL.txt(name, vx + (align === 'left' ? 22 : -22), vy + 4, 11, '#5d3a22', align, 900);
+  };
+  village(120, 270, 'Cold Creek');
+  village(795, 205, 'Harrowmere', 'right');
+  DL.txt('RED MESA', 748, 302, 11, '#5d3a22', 'left', 900);
+  DL.txt('THE SLOT', 285, 238, 13, 'rgba(93,58,34,.75)', 'center', 900);
+  DL.txt('DUSTLINE CANYON', 185, 198, 13, 'rgba(93,58,34,.55)', 'center', 900);
+  // gold bingo arc around home
+  x.setLineDash([9, 7]);
+  x.beginPath(); x.arc(122, 502, 308, -1.25, 0.55);
+  x.strokeStyle = '#b8860b'; x.lineWidth = 3.4; x.stroke(); x.setLineDash([]);
+  DL.pill(300, 196, 132, 20, 'rgba(16,29,48,.92)', 'BINGO ARC 18 KG', DL.C.amber, 10.5);
+  // dust wall band, hatched, route punches through it
+  x.beginPath();
+  x.moveTo(520, my - 6); x.lineTo(652, my - 6); x.lineTo(560, my + mh + 6);
+  x.lineTo(428, my + mh + 6); x.closePath();
+  x.fillStyle = 'rgba(255,122,40,.42)'; x.fill();
+  x.save(); x.clip();
+  x.strokeStyle = 'rgba(214,84,20,.35)'; x.lineWidth = 6;
+  for (let hx = 380; hx < 760; hx += 36) {
+    x.beginPath(); x.moveTo(hx, my + mh + 10); x.lineTo(hx + 150, my - 10); x.stroke();
   }
   x.restore();
-  DL.txt('DUST BAND', 197, 166, 11, DL.C.amber, 'left', 800);
-  DL.txt('CLEAN AIR', 56, 372, 11, DL.C.green, 'left', 800);
-  x.strokeStyle = 'rgba(255,255,255,.10)'; x.lineWidth = 1;
-  for (let i = 0; i < 5; i++) {
-    x.beginPath(); x.moveTo(44, 146 + i * 60); x.lineTo(812, 146 + i * 60); x.stroke();
-  }
-  for (let i = 0; i <= 6; i++) { // time axis
-    const px = 44 + i / 6 * 768;
-    x.strokeStyle = 'rgba(255,255,255,.14)';
-    x.beginPath(); x.moveTo(px, 146); x.lineTo(px, 384); x.stroke();
-    DL.txt(['00:00', '02:00', '04:00', '06:00', '08:00', '10:00', '11:44'][i],
-      px, 398, 9.5, DL.C.mute, 'center', 700);
-  }
-  const series = [['filter', '#f2f2f2', 'FILTER %'], ['power', '#7fd4ff', 'POWER %'],
-    ['cht', '#ff6b6b', 'CHT'], ['speed', DL.C.green, 'SPEED KT']];
-  series.forEach(([kind, color, label], si) => {
-    const pts = DL.trace(kind);
+  x.strokeStyle = 'rgba(214,84,20,.8)'; x.lineWidth = 2.4;
+  x.beginPath(); x.moveTo(520, my); x.lineTo(428, my + mh); x.stroke();
+  x.beginPath(); x.moveTo(652, my); x.lineTo(560, my + mh); x.stroke();
+  DL.pill(492, 128, 196, 24, '#c2542a', 'DUST WALL 900-1,600 FT', '#ffffff', 12);
+
+  // route: outbound solid green, return dashed cream, dark casing under both
+  const out = [[122, 502], [215, 425], [330, 355], [470, 295], [600, 225], [715, 285]];
+  const back = [[715, 285], [640, 430], [430, 478], [196, 532]];
+  const trace = (pts, color, width, dash = []) => {
     x.beginPath();
-    pts.forEach((v, i) => {
-      const px = 44 + i / 40 * 768, py = 384 - Math.min(110, v) / 110 * 228;
-      i ? x.lineTo(px, py) : x.moveTo(px, py);
+    pts.forEach(([px, py], i) => {
+      if (!i) { x.moveTo(px, py); return; }
+      const [qx, qy] = pts[i - 1];
+      x.quadraticCurveTo(qx, qy, (qx + px) / 2, (qy + py) / 2);
     });
-    x.strokeStyle = color; x.lineWidth = 2.6; x.stroke();
-    DL.txt(label, 52 + si * 128, 418, 11.5, color, 'left', 900);
+    const [lx, ly] = pts[pts.length - 1]; x.lineTo(lx, ly);
+    x.strokeStyle = color; x.lineWidth = width; x.lineCap = 'round';
+    x.setLineDash(dash); x.stroke(); x.setLineDash([]);
+  };
+  trace(out, 'rgba(16,29,48,.85)', 9); trace(back, 'rgba(16,29,48,.85)', 9);
+  trace(out, DL.C.green, 5);
+  trace(back, '#f7ecd4', 5, [13, 9]);
+  // 8 rings threaded along the outbound leg
+  const ringPts = [[168, 462], [262, 392], [330, 355], [402, 322],
+    [470, 295], [538, 258], [600, 225], [662, 248]];
+  ringPts.forEach(([px, py], i) => {
+    x.beginPath(); x.arc(px, py, 11, 0, 7);
+    x.fillStyle = 'rgba(16,29,48,.9)'; x.fill();
+    x.strokeStyle = i % 2 ? '#f7ecd4' : DL.C.orange; x.lineWidth = 3.4; x.stroke();
+    DL.txt('✓', px, py + 4, 10, DL.C.green, 'center', 900);
   });
-  const kinkX = 44 + 0.399 * 768; // 04:41 punch, timeline-locked
-  x.setLineDash([5, 5]); x.beginPath(); x.moveTo(kinkX, 146); x.lineTo(kinkX, 384);
-  x.strokeStyle = DL.C.amber; x.lineWidth = 1.6; x.stroke(); x.setLineDash([]);
-  DL.pill(kinkX - 58, 138, 116, 20, DL.C.amber, 'PUNCH 04:41', '#10161c', 10.5);
-  // event markers where the story turned
-  [[0.184, 'BAND IN 02:10', DL.C.green], [0.399, 'PUNCH', DL.C.amber],
-   [0.634, 'SACK 07:26', DL.C.teal], [0.985, 'TD 11:44', DL.C.green]].forEach(([u, s, c]) => {
-    const px = 44 + u * 768;
-    x.beginPath(); x.arc(px, 384, 5, 0, 7); x.fillStyle = c; x.fill();
-    x.strokeStyle = '#101d30'; x.lineWidth = 1.6; x.stroke();
-    if (s !== 'PUNCH') DL.txt(s, px, 372, 9, c, 'center', 900);
+  DL.pill(238, 452, 168, 22, 'rgba(16,29,48,.92)', 'RINGS 8/8 - CHAIN x8', '#ffffff', 11.5);
+  // drop zone star at the sack-away point
+  x.save(); x.translate(715, 285); x.rotate(0.3);
+  x.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 10 : 24, a = i / 10 * Math.PI * 2 - Math.PI / 2;
+    i ? x.lineTo(Math.cos(a) * r, Math.sin(a) * r)
+      : x.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  x.closePath(); x.fillStyle = DL.C.amber; x.fill();
+  x.strokeStyle = '#7a4a10'; x.lineWidth = 2; x.stroke(); x.restore();
+  // runway at home + parked plane at touchdown
+  x.save(); x.translate(142, 512); x.rotate(-0.06);
+  x.fillStyle = '#22303f'; x.fillRect(-72, -11, 144, 22);
+  x.strokeStyle = '#f7ecd4'; x.lineWidth = 2; x.setLineDash([10, 8]);
+  x.beginPath(); x.moveTo(-66, 0); x.lineTo(66, 0); x.stroke(); x.setLineDash([]);
+  DL.txt('27', -58, 6, 15, '#f7ecd4', 'center', 900); x.restore();
+  x.save(); x.translate(592, 444); x.rotate(2.62);
+  x.fillStyle = '#f7ecd4'; x.fillRect(-26, -4, 52, 8);
+  x.fillStyle = DL.C.orange; x.fillRect(-26, -4, 9, 8); x.fillRect(17, -4, 9, 8);
+  x.beginPath(); x.ellipse(0, 3, 8, 15, 0, 0, 7); x.fillStyle = '#f7ecd4'; x.fill();
+  x.beginPath(); x.arc(0, 9, 4.5, 0, 7); x.fillStyle = DL.C.orange; x.fill(); x.restore();
+
+  // numbered event pins + callouts, timeline-locked
+  const pin = (n, px, py, label, lx, ly, w, tone = DL.C.amber) => {
+    x.strokeStyle = 'rgba(16,29,48,.75)'; x.lineWidth = 1.8;
+    x.beginPath(); x.moveTo(px, py); x.lineTo(lx + w / 2, ly + 11); x.stroke();
+    DL.pill(lx, ly, w, 22, 'rgba(16,29,48,.94)', label, '#ffffff', 11);
+    x.beginPath(); x.arc(px, py, 13, 0, 7); x.fillStyle = tone; x.fill();
+    x.strokeStyle = '#101d30'; x.lineWidth = 2.2; x.stroke();
+    DL.txt(String(n), px, py + 5, 13, '#10161c', 'center', 900);
+  };
+  pin(1, 122, 502, '00:00 KESTREL FLAT - TAKEOFF', 40, 440, 218, DL.C.green);
+  pin(2, 215, 425, '02:10 BAND IN - FILTER 34%', 52, 382, 204);
+  pin(3, 330, 355, '04:35 SLOT - F58% PWR 68%', 196, 292, 198);
+  pin(4, 470, 295, '04:41 PUNCH LOW - 38 S WALL', 392, 330, 214, DL.C.orange);
+  pin(5, 600, 225, '05:19 RIDGE - F81% PWR 57%', 612, 168, 206);
+  pin(6, 715, 285, '07:26 SACK AWAY - STALL 52→48', 606, 322, 232, DL.C.green);
+  pin(7, 640, 430, '09:05 FINAL RWY 27 - CRAB 5°', 628, 452, 212);
+  pin(8, 196, 532, '11:44 TD - SINK 212 - CTR 2.4 M', 238, 512, 228, DL.C.green);
+  // compass, scale, legend
+  x.beginPath(); x.arc(806, 152, 24, 0, 7);
+  x.fillStyle = 'rgba(16,29,48,.92)'; x.fill();
+  x.strokeStyle = DL.C.amber; x.lineWidth = 2; x.stroke();
+  x.beginPath(); x.moveTo(806, 134); x.lineTo(812, 152); x.lineTo(806, 148);
+  x.lineTo(800, 152); x.closePath(); x.fillStyle = DL.C.amber; x.fill();
+  DL.txt('N', 806, 170, 12, '#ffffff', 'center', 900);
+  DL.pill(40, 130, 292, 24, 'rgba(16,29,48,.94)',
+    'KESTREL FLAT → RED MESA → HOME', '#ffffff', 12.5);
+  x.fillStyle = '#101d30'; x.fillRect(700, 560, 60, 7);
+  x.fillStyle = '#f7ecd4'; x.fillRect(760, 560, 60, 7);
+  x.strokeStyle = '#101d30'; x.lineWidth = 1.4; x.strokeRect(700, 560, 120, 7);
+  DL.txt('0', 700, 556, 10, '#5d3a22', 'center', 900);
+  DL.txt('10 KM', 820, 556, 10, '#5d3a22', 'center', 900);
+  x.restore();
+  DL.rr(mx, my, mw, mh, 8);
+  x.strokeStyle = 'rgba(255,194,61,.5)'; x.lineWidth = 1.6; x.stroke();
+
+  // ---- right column: result numbers ----------------------------------
+  DL.panel(870, 104, 396, 486);
+  DL.txt('RESULT - SCORE BREAKDOWN', 886, 132, 13.5, '#ffffff', 'left', 900);
+  DL.scoreLines.forEach(([label, v], i) => {
+    const ry = 160 + i * 25;
+    DL.txt(label, 886, ry, 13, '#e6eef4');
+    DL.txt(DL.fmt(v), 1250, ry, 13, '#ffffff', 'right', 800);
+    x.strokeStyle = 'rgba(148,180,205,.18)'; x.lineWidth = 1;
+    x.beginPath(); x.moveTo(886, ry + 7); x.lineTo(1250, ry + 7); x.stroke();
   });
-  DL.txt('power 68 → 57% at 04:41 - punch bought the clock', 560, 418, 11.5, DL.C.amber, 'left', 700);
-  DL.txt('SINK', 30, 434, 10.5, DL.C.mute, 'left', 800);
-  DL.txt('212 fpm', 30, 456, 21, '#ffffff', 'left', 900);
-  DL.txt('CENTRELINE', 300, 434, 10.5, DL.C.mute, 'left', 800);
-  DL.txt('2.4 m', 300, 456, 21, '#ffffff', 'left', 900);
-  DL.txt('FLOAT', 560, 434, 10.5, DL.C.mute, 'left', 800);
-  DL.txt('148 m', 560, 456, 21, '#ffffff', 'left', 900);
-  // right column, timeline spine down the dots
-  DL.panel(856, 134, 410, 326);
-  DL.txt('WHAT HAPPENED, IN ORDER', 872, 160, 13, '#ffffff', 'left', 900);
-  x.strokeStyle = 'rgba(148,180,205,.4)'; x.lineWidth = 2;
-  x.beginPath(); x.moveTo(880, 186); x.lineTo(880, 186 + 6 * 27); x.stroke();
-  [['02:10 entered the dust band - filter 34% - power 80%', DL.C.green],
-   ['04:35 filter 58% - power 68% - card shown', DL.C.amber],
-   ['04:41 PUNCHED LOW - 38 s in the wall', DL.C.amber],
-   ['05:19 filter 81% - power 57% - ridge ahead', DL.C.green],
-   ['07:26 sack away - stall 52 to 48 kt', DL.C.green],
-   ['09:05 final RWY 27 - crab 5° - dust braking', DL.C.green],
-   ['11:44 touchdown - sink 212 - centre 2.4 m', DL.C.green],
-  ].forEach(([s, c], i) => {
-    x.beginPath(); x.arc(880, 186 + i * 27, 5, 0, 7); x.fillStyle = c; x.fill();
-    x.strokeStyle = '#101d30'; x.lineWidth = 1.4; x.stroke();
-    DL.txt(s, 894, 191 + i * 27, 12, '#e6eef4');
+  const total = DL.scoreLines.reduce((a, [, v]) => a + v, 0);
+  DL.pill(886, 338, 364, 30, DL.C.amber, `TOTAL SCORE ${DL.fmt(total)}`, '#10161c', 15);
+  const stat = (sx, sy, head, big, sub, tone) => {
+    DL.rr(sx, sy, 176, 62, 8); x.fillStyle = 'rgba(255,255,255,.06)'; x.fill();
+    x.strokeStyle = 'rgba(148,180,205,.35)'; x.lineWidth = 1.1; x.stroke();
+    DL.txt(head, sx + 12, sy + 20, 10.5, DL.C.mute, 'left', 800);
+    DL.txt(big, sx + 12, sy + 44, 19, tone, 'left', 900);
+    DL.txt(sub, sx + 12, sy + 59, 10.5, '#dfe9ee');
+  };
+  stat(886, 382, 'MAIL', '3 SACKS', 'delivered on time', DL.C.green);
+  stat(1074, 382, 'FUEL HOME', '43 KG', 'bingo 18 - inside arc', '#ffffff');
+  stat(886, 452, 'FILTER / POWER', '81% / 57%', 'punch cost, held home', DL.C.amber);
+  stat(1074, 452, 'LANDING', '212 FPM', 'centre 2.4 m - float 148', '#ffffff');
+  DL.txt('FEATS EARNED', 886, 536, 12, '#ffffff', 'left', 900);
+  const feats = DL.earnedFeats().slice(0, 3);
+  feats.forEach((f, i) =>
+    DL.txt('✓ ' + f, 886, 552 + i * 16, 12, DL.C.green, 'left', 700));
+  x.save(); x.translate(1158, 542); x.rotate(-0.12);
+  x.strokeStyle = 'rgba(46,230,107,.9)'; x.lineWidth = 3;
+  DL.rr(-82, -22, 164, 44, 8); x.stroke();
+  x.lineWidth = 1.4; DL.rr(-75, -16, 150, 32, 6); x.stroke();
+  DL.txt('SORTIE 3 - GOLD', 0, -1, 16, 'rgba(46,230,107,.95)', 'center', 900);
+  DL.txt('812 / 1000 - MAIL ON TIME', 0, 14, 9, 'rgba(46,230,107,.85)', 'center', 800);
+  x.restore();
+  ['#ffc23d', '#d8dee4', '#e08a4c'].forEach((c, i) => {
+    const mx2 = 1114 + i * 44;
+    x.beginPath(); x.arc(mx2, 578, 10, 0, 7); x.fillStyle = c; x.fill();
+    DL.txt('★', mx2, 582, 10, '#7a4a10', 'center', 900);
   });
-  DL.rr(868, 386, 386, 58, 8); x.fillStyle = 'rgba(77,184,232,.16)'; x.fill();
-  x.strokeStyle = 'rgba(77,184,232,.5)'; x.stroke();
-  DL.txt('NEXT SORTIE - PROBE THE FRONT', 882, 410, 12.5, '#ffffff', 'left', 900);
-  DL.txt('filter due - par 13 min - pay 1,080 - wall at 900 ft', 882, 430, 11.5, DL.C.mute);
-  // crash investigator + route profile + feats with stamp
-  DL.panel(14, 472, 826, 118, 'rgba(62,38,24,.96)');
-  DL.txt('CRASH INVESTIGATOR - THE ONE YOU AVOIDED', 30, 498, 12.5, DL.C.amber, 'left', 900);
-  DL.txt('At filter 81% the climb left was +120 fpm.', 30, 522, 13, '#f7ecd4');
-  DL.txt('A go-around into rising ground at 57% power does not close.', 30, 542, 13, '#f7ecd4');
-  DL.txt('LESSON: punch while altitude is cheap, or climb early.', 30, 566, 13, '#ffffff', 'left', 800);
-  DL.drawRouteProfile(576, 482, 250, 98);
-  DL.panel(856, 472, 410, 118);
-  DL.txt('FEATS EARNED', 872, 498, 12.5, '#ffffff', 'left', 900);
-  DL.earnedFeats().slice(0, 3).forEach((s, i) =>
-    DL.txt('✓ ' + s, 872, 524 + i * 22, 13, DL.C.green, 'left', 700));
-  DL.drawGoldStamp(1136, 516);
+
   // quote bar with the sortie photo strip
   DL.panel(14, 602, 1252, 62);
   DL.txt('MARA VOSS: "You punched while the filter was cheap.', 30, 628, 14, '#ffffff', 'left', 800);
   DL.txt('That is the whole job."', 30, 648, 14, '#ffffff', 'left', 800);
   DL.txt('ENTER hangar - R fly it again - H turnaround', 330, 648, 12, DL.C.mute);
   DL.drawPhotoStrip(716, 606);
-  const total = DL.scoreLines.reduce((a, [, v]) => a + v, 0);
   DL.pill(1120, 620, 128, 28, DL.C.amber, 'SCORE ' + DL.fmt(total), '#10161c', 13);
 };

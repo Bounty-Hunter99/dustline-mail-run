@@ -29,8 +29,9 @@ DL.drawFooter = () => {
     DL.W / 2, DL.H - 6, 12, '#e8dcc2', 'center', 600);
 };
 DL.drawTitleBlock = () => {
+  DL.txt('DUSTLINE', 20, 76, 46, 'rgba(8,18,32,.55)', 'left', 900);
   DL.txt('DUSTLINE', 18, 74, 46, '#ffffff', 'left', 900);
-  DL.rr(18, 84, 330, 26, 6); DL.x.fillStyle = 'rgba(10,22,38,.92)'; DL.x.fill();
-  DL.txt('dust cuts power 96% → 57% after the wall', 28, 102, 14.5, '#ffffff', 'left', 800);
-  DL.pill(18, 116, 232, 24, DL.C.orange, 'PUNCH LOW OR CLIMB OVER', '#10161c', 13);
+  DL.rr(18, 84, 350, 27, 6); DL.x.fillStyle = 'rgba(10,22,38,.92)'; DL.x.fill();
+  DL.txt('dust cuts power 96% → 57% after the wall', 28, 103, 15, '#ffffff', 'left', 900);
+  DL.pill(18, 117, 258, 25, DL.C.orange, 'PUNCH LOW OR CLIMB OVER', '#10161c', 13.5);
 };

@@ -25,6 +25,11 @@ DL.drawStrata = (pts, topY, baseY, tones) => {
     for (let px = -20; px <= 1300; px += 110)
       x.lineTo(px, y + Math.sin(px * 0.011 + band * 1.7) * 4);
     x.lineTo(1300, y + 19); x.lineTo(-20, y + 19); x.closePath(); x.fill();
+    x.strokeStyle = 'rgba(255,226,180,.20)'; x.lineWidth = 1.6;
+    x.beginPath(); x.moveTo(-20, y);
+    for (let px = -20; px <= 1300; px += 110)
+      x.lineTo(px, y + Math.sin(px * 0.011 + band * 1.7) * 4);
+    x.stroke();
   }
   // ledge shadows and scree ticks
   x.strokeStyle = 'rgba(30,20,14,.28)'; x.lineWidth = 2;
@@ -50,10 +55,10 @@ DL.drawRiver = (groundY) => {
   };
   x.lineCap = 'round';
   path(); x.strokeStyle = '#7a4a2c'; x.lineWidth = 21; x.stroke();      // banks
-  path(); x.strokeStyle = '#2e7d8c'; x.lineWidth = 14; x.stroke();      // water
-  path(); x.strokeStyle = '#57b6c4'; x.lineWidth = 7; x.stroke();       // shallows
-  x.strokeStyle = 'rgba(255,244,200,.9)'; x.lineWidth = 2;
-  for (let i = 0; i < 26; i++) { // sun glints drifting downstream
+  path(); x.strokeStyle = '#2a8a9c'; x.lineWidth = 15; x.stroke();      // water
+  path(); x.strokeStyle = '#6fc9d4'; x.lineWidth = 7.5; x.stroke();       // shallows
+  x.strokeStyle = 'rgba(255,244,200,.95)'; x.lineWidth = 2.4;
+  for (let i = 0; i < 34; i++) { // sun glints drifting downstream
     const u = (DL.rand(i * 17) + t * 0.012) % 1;
     const px = -20 + u * 1320;
     const py = groundY + 54 + Math.sin(u * 9.2) * 15 + (DL.rand(i * 3) - 0.5) * 7;
@@ -194,7 +199,7 @@ DL.drawSunGlow = (cx, cy) => {
   halo.addColorStop(0.35, 'rgba(255,190,110,.34)');
   halo.addColorStop(1, 'rgba(255,170,90,0)');
   x.fillStyle = halo; x.fillRect(cx - 190, cy - 190, 380, 380);
-  x.strokeStyle = 'rgba(255,214,150,.30)'; x.lineWidth = 5; x.lineCap = 'round';
+  x.strokeStyle = 'rgba(255,214,150,.38)'; x.lineWidth = 5; x.lineCap = 'round';
   for (let i = 0; i < 8; i++) {
     const a = i / 8 * Math.PI * 2 + 0.4;
     x.beginPath();
