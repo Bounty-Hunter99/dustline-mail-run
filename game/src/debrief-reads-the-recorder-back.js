@@ -34,15 +34,15 @@ DL.drawDebrief = () => {
   // recorder graph
   DL.panel(14, 104, 826, 356);
   DL.txt('FLIGHT RECORDER - FILTER / POWER / CHT / SPEED', 30, 130, 13, '#ffffff', 'left', 900);
-  x.fillStyle = 'rgba(255,150,60,.13)'; x.fillRect(44, 146, 452, 238); // dust band
+  x.fillStyle = 'rgba(255,150,60,.13)'; x.fillRect(185, 146, 207, 238); // dust band 02:10-05:19
   // hatch the dust band so it reads as a hazard zone, not a flat wash
-  x.save(); x.beginPath(); x.rect(44, 146, 452, 238); x.clip();
+  x.save(); x.beginPath(); x.rect(185, 146, 207, 238); x.clip();
   x.strokeStyle = 'rgba(255,150,60,.09)'; x.lineWidth = 5;
-  for (let hx = -220; hx < 520; hx += 34) {
-    x.beginPath(); x.moveTo(44 + hx, 384); x.lineTo(44 + hx + 130, 146); x.stroke();
+  for (let hx = -220; hx < 320; hx += 34) {
+    x.beginPath(); x.moveTo(185 + hx, 384); x.lineTo(185 + hx + 130, 146); x.stroke();
   }
   x.restore();
-  DL.txt('DUST BAND', 56, 166, 11, DL.C.amber, 'left', 800);
+  DL.txt('DUST BAND', 197, 166, 11, DL.C.amber, 'left', 800);
   DL.txt('CLEAN AIR', 56, 372, 11, DL.C.green, 'left', 800);
   x.strokeStyle = 'rgba(255,255,255,.10)'; x.lineWidth = 1;
   for (let i = 0; i < 5; i++) {
@@ -67,13 +67,13 @@ DL.drawDebrief = () => {
     x.strokeStyle = color; x.lineWidth = 2.6; x.stroke();
     DL.txt(label, 52 + si * 128, 418, 11.5, color, 'left', 900);
   });
-  const kinkX = 44 + 0.55 * 768;
+  const kinkX = 44 + 0.399 * 768; // 04:41 punch, timeline-locked
   x.setLineDash([5, 5]); x.beginPath(); x.moveTo(kinkX, 146); x.lineTo(kinkX, 384);
   x.strokeStyle = DL.C.amber; x.lineWidth = 1.6; x.stroke(); x.setLineDash([]);
-  DL.pill(kinkX - 44, 138, 88, 20, DL.C.amber, 'PUNCH LOW', '#10161c', 10.5);
+  DL.pill(kinkX - 58, 138, 116, 20, DL.C.amber, 'PUNCH 04:41', '#10161c', 10.5);
   // event markers where the story turned
-  [[0.18, 'BAND IN', DL.C.green], [0.55, 'PUNCH', DL.C.amber],
-   [0.74, 'SACK AWAY', DL.C.teal], [0.97, 'TD 11:44', DL.C.green]].forEach(([u, s, c]) => {
+  [[0.184, 'BAND IN 02:10', DL.C.green], [0.399, 'PUNCH', DL.C.amber],
+   [0.634, 'SACK 07:26', DL.C.teal], [0.985, 'TD 11:44', DL.C.green]].forEach(([u, s, c]) => {
     const px = 44 + u * 768;
     x.beginPath(); x.arc(px, 384, 5, 0, 7); x.fillStyle = c; x.fill();
     x.strokeStyle = '#101d30'; x.lineWidth = 1.6; x.stroke();

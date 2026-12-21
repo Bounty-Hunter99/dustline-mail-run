@@ -24,7 +24,7 @@ DL.drawHangar = () => {
   DL.drawTopStrip();
   DL.txt('HANGAR - KESTREL FLAT', 18, 66, 30, '#ffffff', 'left', 900);
   DL.rr(18, 76, 560, 26, 6); x.fillStyle = 'rgba(10,22,38,.92)'; x.fill();
-  DL.txt('DAY 3 - The dust band sits at 900 ft - OAT 31°C - 2/9 sorties graded - best A',
+  DL.txt('DAY 3 - The dust band sits at 900 ft - OAT 31°C - 3/9 sorties graded - best A',
     28, 94, 13, '#ffffff', 'left', 700);
   DL.pill(18, 108, 330, 24, DL.C.amber,
     `NEXT: ${DL.sorties[S.sortie][0].toUpperCase()} - FILTER DUE`, '#10161c', 12);
@@ -55,7 +55,7 @@ DL.drawHangar = () => {
     x.closePath(); x.fillStyle = '#37424e'; x.fill();
     DL.glowDot(lx, 214, 5, 'rgba(255,220,150,.95)', 4.2);
   });
-  DL.drawStringLights(168, 252, 772, 242, 44, 15);
+  DL.drawStringLights(252, 246, 772, 242, 40, 13);
   DL.drawHangarAir();
   x.restore();
   DL.txt('KESTREL AIR SERVICE', 470, 196, 25, '#f7ecd4', 'center', 900);
@@ -70,7 +70,7 @@ DL.drawHangar = () => {
   DL.rr(742, 470, 56, 30, 12); x.fillStyle = '#f7ecd4'; x.fill();
   x.fillStyle = '#9fd0e8'; x.fillRect(750, 476, 18, 14); x.fillRect(774, 476, 16, 14);
   DL.txt('FUEL', 770, 522, 15, '#f7ecd4', 'center', 900);
-  DL.txt('250/14', 770, 464, 11, '#37424e', 'center', 800);
+  DL.txt('WIND 250/14', 770, 464, 10, '#37424e', 'center', 800);
   if ((S.t % 1.4) < 0.8) DL.glowDot(770, 466, 3.6, 'rgba(255,170,60,.95)', 3.6);
   [[742, 550], [796, 550]].forEach(([wx, wy]) => {
     x.beginPath(); x.arc(wx, wy, 13, 0, 7); x.fillStyle = '#232a30'; x.fill();
@@ -91,21 +91,56 @@ DL.drawHangar = () => {
   DL.drawMechanic(514, 514, 1.02, 'crouch', '#1f4d3a');
   DL.drawMechanic(684, 556, 0.98, 'hose', '#5c4a1e');
   DL.pill(252, 522, 436, 28, 'rgba(10,22,38,.94)',
-    'de-dusted - fuelled 120 kg - filter changed - band at 900 ft', '#f7ecd4', 12.5);
+    'de-dusted - fuelled +117 kg to 160 - filter changed - band at 900 ft', '#f7ecd4', 12.5);
   DL.drawCactusRich(52, 562, 0.95);
   DL.drawTree(96, 562, 0.8, false);
-  // fleet cards bottom-left
+  // fleet cards bottom-left (v18: compact rows, atlas takes the right half)
   DL.panel(14, 574, 826, 118);
-  DL.txt('FLEET - 3 AIRFRAMES', 28, 598, 12.5, '#ffffff', 'left', 900);
+  DL.txt('FLEET - 3 AIRFRAMES', 28, 596, 12.5, '#ffffff', 'left', 900);
   DL.airframes.forEach((a, i) => {
-    const bx = 28 + i * 268;
-    DL.rr(bx, 606, 254, 72, 8);
+    const by = 604 + i * 29;
+    DL.rr(28, by, 386, 25, 6);
     x.fillStyle = i === 0 ? 'rgba(255,122,60,.22)' : 'rgba(255,255,255,.06)'; x.fill();
     x.strokeStyle = i === 0 ? DL.C.orange : 'rgba(148,180,205,.4)'; x.lineWidth = 1.4; x.stroke();
-    DL.txt(a.name, bx + 12, 630, 14, '#ffffff', 'left', 900);
-    DL.txt(`stall ${a.stall} - cruise ${a.cruise} kt`, bx + 12, 650, 12, '#dfe9ee');
-    DL.txt(`filter rate ${a.filterRate}/s - ${a.note}`, bx + 12, 668, 11.5, DL.C.mute);
+    DL.txt(a.name, 40, by + 17, 12.5, '#ffffff', 'left', 900);
+    DL.txt(`stall ${a.stall} - cruise ${a.cruise} kt - filter ${a.filterRate}/s`,
+      402, by + 17, 11, '#dfe9ee', 'right');
   });
+  // v18 GLACIERMAIL atlas: multiplication visualised — 5 named stops,
+  // canyon route, dust band over The Slot, you-are-here marker.
+  DL.txt('ROUTE ATLAS - 5 STOPS x 9 SORTIES', 440, 596, 12.5, DL.C.amber, 'left', 900);
+  const ax = 440, ay = 604, aw = 384, ah = 80;
+  DL.rr(ax, ay, aw, ah, 8); x.fillStyle = '#12283e'; x.fill();
+  x.strokeStyle = 'rgba(148,180,205,.45)'; x.lineWidth = 1.4; x.stroke();
+  x.save(); DL.rr(ax, ay, aw, ah, 8); x.clip();
+  // canyon walls top/bottom
+  x.fillStyle = 'rgba(196,124,62,.55)';
+  x.beginPath(); x.moveTo(ax, ay); x.lineTo(ax + aw, ay);
+  x.lineTo(ax + aw, ay + 16); x.lineTo(ax + 250, ay + 26);
+  x.lineTo(ax + 120, ay + 14); x.lineTo(ax, ay + 24); x.closePath(); x.fill();
+  x.beginPath(); x.moveTo(ax, ay + ah); x.lineTo(ax + aw, ay + ah);
+  x.lineTo(ax + aw, ay + ah - 18); x.lineTo(ax + 240, ay + ah - 12);
+  x.lineTo(ax + 110, ay + ah - 24); x.lineTo(ax, ay + ah - 14); x.closePath(); x.fill();
+  // dust band blob over the middle stops
+  const dg2 = x.createRadialGradient(ax + 205, ay + 40, 4, ax + 205, ay + 40, 86);
+  dg2.addColorStop(0, 'rgba(232,150,70,.65)'); dg2.addColorStop(1, 'rgba(232,150,70,0)');
+  x.fillStyle = dg2; x.fillRect(ax + 110, ay, 200, ah);
+  DL.txt('DUST BAND', ax + 205, ay + 15, 9.5, '#ffd9a8', 'center', 900);
+  // route line through the 5 stops
+  const pts = DL.stops.map((s) => [ax + 26 + s.x * (aw - 52), ay + 12 + (1 - s.y) * (ah - 26)]);
+  x.strokeStyle = '#ffc23d'; x.lineWidth = 2.6; x.setLineDash([7, 5]);
+  x.beginPath(); pts.forEach(([px, py], i) => i ? x.lineTo(px, py) : x.moveTo(px, py));
+  x.stroke(); x.setLineDash([]);
+  pts.forEach(([px, py], i) => {
+    const here = i === DL.stopIndex;
+    x.beginPath(); x.arc(px, py, here ? 8 : 6, 0, 7);
+    x.fillStyle = here ? '#ff7a3c' : '#f7ecd4'; x.fill();
+    x.strokeStyle = '#10161c'; x.lineWidth = 1.6; x.stroke();
+    DL.txt(String(i + 1), px, py + 3.5, 9, '#10161c', 'center', 900);
+    DL.txt(DL.stops[i].name.toUpperCase(), px, py + (i % 2 ? -13 : 20),
+      9.5, here ? '#ffc23d' : '#e6eef4', 'center', 900);
+  });
+  x.restore();
   // sortie board right
   DL.panel(856, 44, 410, 252);
   DL.txt('SORTIE BOARD - 9', 872, 70, 13.5, '#ffffff', 'left', 900);
@@ -119,7 +154,7 @@ DL.drawHangar = () => {
   // turnaround + refit right
   DL.panel(856, 306, 410, 386);
   DL.txt('TURNAROUND - MINUTES ARE MONEY', 872, 332, 13, '#ffffff', 'left', 900);
-  ['Refuel 120 kg - 9 min - 48 cr', 'Filter change - 14 min - 70 cr',
+  ['Refuel +117 kg to 160 - 9 min - 48 cr', 'Filter change - 14 min - 70 cr',
    'Dust wash airframe - 22 min - 55 cr', 'Prop dress + balance - 18 min - 95 cr',
    'Refit draft: pick 1 of 3 - 6 min - 50 cr', 'Mail cold-box swap - 4 min - 12 cr',
   ].forEach((s, i) => DL.txt(s, 872, 358 + i * 23, 12.5, '#e6eef4'));

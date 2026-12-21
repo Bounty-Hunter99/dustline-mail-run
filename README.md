@@ -20,7 +20,13 @@ Land on runway 27 at 62 kt, stall 45, margin 17 — or go around.
 The debrief recorder reads the whole sortie back, filter, power,
 CHT and speed, and pays out 26,120 line by line. The hangar sells
 the next sortie: 3 airframes, refits that buy back the filter,
-turnaround minutes are money.
+turnaround minutes are money. The wall is solid on the cover:
+a clear-air slot threads the ring through it, the intake reads
+FILTER 58% CAKED on the banked DS-16, WALL IN 0:38 — DECIDE 11s
+ticks on the decision card, and THR/FLP/DUST sliders (72/0/58 on
+the cover, 44/1/81 on landing) move with the state. The hangar's
+route atlas names all 5 stops: Kestrel Flat, Red Mesa, The Slot,
+Cold Creek, Harrowmere.
 
 ## Fly it
 

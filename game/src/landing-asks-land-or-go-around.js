@@ -56,6 +56,7 @@ DL.drawLanding = () => {
   DL.panel(14, 44, 330, 150);
   DL.x.fillStyle = DL.C.orange; DL.x.fillRect(14, 44, 330, 3);
   DL.txt('DECISION - FINAL RWY 27', 28, 68, 13, DL.C.amber, 'left', 900);
+  DL.pill(196, 50, 140, 24, '#c62f22', 'SHORT FINAL - 9s', '#ffffff', 11.5);
   DL.rr(22, 76, 314, 52, 8); x.fillStyle = 'rgba(46,230,107,.12)'; x.fill();
   x.strokeStyle = DL.C.green; x.lineWidth = 1.4; x.stroke();
   x.beginPath(); x.arc(46, 102, 14, 0, 7); x.fillStyle = DL.C.green; x.fill();
@@ -82,9 +83,10 @@ DL.drawLanding = () => {
   DL.pill(950, 206, 132, 26, DL.C.green, 'HOLD THE CRAB', '#10161c', 12.5);
   // cream landing check card
   DL.rr(1052, 392, 200, 132, 10); x.fillStyle = '#f7ecd4'; x.fill();
-  DL.txt('LANDING CHECK', 1068, 418, 13, '#37424e', 'left', 900);
-  ['GEAR DOWN', 'FLAPS 1', 'FILTER 81% - POWER 57%', 'MAIL SECURED', 'BRAKES TESTED']
-    .forEach((s, i) => DL.txt('✓ ' + s, 1068, 442 + i * 17, 11.5, '#37424e', 'left', 700));
+  DL.txt('SORTIE LOG - 4/4 DONE', 1068, 418, 13, '#37424e', 'left', 900);
+  ['DEPART KESTREL FLAT', 'WALL PUNCHED - FILTER 81%', 'RINGS 8/8 - CHAIN x8',
+   'MAIL SECURED - 1 SACK LEFT', 'GEAR + FLAPS DOWN']
+    .forEach((s, i) => DL.txt('✓ ' + s, 1068, 442 + i * 17, 11, '#37424e', 'left', 700));
   // fuel bottom-left, radio bottom-right, centre pill
   DL.panel(14, 500, 330, 84);
   DL.txt(`FUEL ${S.fuel}/${S.tank} kg - 16 MIN - ${DL.rangeKm()} KM RANGE`, 28, 526, 13, '#ffffff', 'left', 900);

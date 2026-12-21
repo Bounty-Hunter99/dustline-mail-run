@@ -158,6 +158,8 @@ DL.drawHero = (cx, cy, s = 1, bankDeg = 0) => {
   x.beginPath(); x.ellipse(cx + 14, cy + 152 * s, 150 * s, 12 * s, 0, 0, 7); x.fill();
   x.save(); x.translate(cx, cy); x.rotate(bankDeg * Math.PI / 180);
   x.scale(s, s);
+  // v19: no detached tail peek — in v18 it floated over the ring and
+  // read as a broken part. Front hero stays whole and upright.
   const wing = (y, half, h, label) => {
     DL.rr(-half, y, half * 2, h, h / 2); x.fillStyle = '#f3e3c2'; x.fill();
     x.strokeStyle = '#8a6a4a'; x.lineWidth = 2; x.stroke();
@@ -177,7 +179,8 @@ DL.drawHero = (cx, cy, s = 1, bankDeg = 0) => {
     x.fillRect(-half, y, 34, 5); x.fillRect(half - 34, y, 34, 5);
     for (let i = 0; i < 34; i++) {
       const px = -half + 14 + i * (half * 2 - 28) / 34;
-      const clump = 3 + DL.rand(i * 7 + half) * 6;
+      // v18: coating thickens toward the dust-wall (+x) side
+      const clump = (3 + DL.rand(i * 7 + half) * 6) * (0.55 + (px / half + 1) * 0.85);
       x.fillStyle = `rgba(196,124,62,${0.55 + DL.rand(i + half) * 0.4})`;
       x.beginPath(); x.ellipse(px, y + 3.5, 8, clump * 0.55, 0, 0, 7); x.fill();
       x.fillStyle = 'rgba(214,150,84,.5)';
@@ -262,6 +265,19 @@ DL.drawHero = (cx, cy, s = 1, bankDeg = 0) => {
   x.beginPath(); x.arc(0, 66, 15, 0, 7); x.fillStyle = '#ff7a3c'; x.fill();
   x.beginPath(); x.arc(-4, 61, 5, 0, 7); x.fillStyle = 'rgba(255,255,255,.5)'; x.fill();
   x.beginPath(); x.arc(0, 66, 6, 0, 7); x.fillStyle = '#37424e'; x.fill();
+  // v18: intake scoop beside the cowl, visibly caked — filter state on hero
+  DL.rr(38, 78, 40, 26, 7); x.fillStyle = '#37424e'; x.fill();
+  x.strokeStyle = '#f7ecd4'; x.lineWidth = 1.6; x.stroke();
+  for (let i = 0; i < 12; i++) {
+    x.fillStyle = `rgba(214,140,70,${0.65 + DL.rand(i * 3) * 0.35})`;
+    x.beginPath();
+    x.ellipse(43 + DL.rand(i * 7) * 30, 82 + DL.rand(i * 11) * 18,
+      5 + DL.rand(i) * 5, 3.4, 0, 0, 7); x.fill();
+  }
+  x.strokeStyle = 'rgba(247,236,212,.85)'; x.lineWidth = 1.6;
+  x.beginPath(); x.moveTo(78, 90); x.lineTo(104, 94); x.stroke();
+  DL.rr(104, 84, 108, 24, 6); x.fillStyle = 'rgba(122,46,30,.94)'; x.fill();
+  DL.txt(`FILTER ${Math.round(DL.S.filter)}% CAKED`, 158, 100, 11.5, '#ffe2c4', 'center', 900);
   x.strokeStyle = '#37424e'; x.lineWidth = 6;
   x.beginPath(); x.moveTo(-24, 96); x.lineTo(-62, 132); x.moveTo(24, 96); x.lineTo(62, 132); x.stroke();
   x.beginPath(); x.moveTo(-62, 132); x.lineTo(62, 132); x.lineWidth = 4; x.stroke();
@@ -371,3 +387,82 @@ DL.drawSidePlane = (cx, cy, s = 1) => {
   x.restore();
 };
 DL.drawArt = () => DL.drawDesert(); // legacy name, now flat vector
+
+// v18 (GLACIERMAIL pattern, dust identity): the verb is IN the scene —
+// a billowing dust wall fills the right-centre sky, a bright clear-air
+// corridor shafts through it to the ring, and the hero rides its edge.
+DL.drawDustWall = () => {
+  const x = DL.x, t = DL.S.t;
+  // wall silhouette: solid scalloped mass right of the corridor so it
+  // reads as a WALL against the pale sky, not fog (cycle-3 audit fix)
+  const wg = x.createLinearGradient(620, 0, 1280, 0);
+  wg.addColorStop(0, 'rgba(196,110,50,.34)');
+  wg.addColorStop(0.45, 'rgba(178,92,42,.50)');
+  wg.addColorStop(1, 'rgba(150,72,34,.62)');
+  x.fillStyle = wg; x.beginPath();
+  x.moveTo(1280, 30); x.lineTo(1280, 560); x.lineTo(770, 560);
+  const scallop = [[735,500],[790,450],[740,395],[800,340],[750,285],
+    [810,230],[765,175],[825,120],[795,70],[855,30]];
+  scallop.forEach(([sx,sy]) => x.quadraticCurveTo(sx-46, sy+26, sx, sy));
+  x.closePath(); x.fill();
+  // wall body: layered billows, denser toward the right edge
+  const billows = [
+    [700,120,135],[820,100,155],[950,130,170],[1080,110,175],[1200,140,165],
+    [675,240,130],[800,230,150],[935,250,175],[1070,240,185],[1195,265,170],
+    [700,370,140],[830,380,160],[965,390,180],[1100,400,185],[1220,400,165],
+    [760,495,150],[900,505,175],[1040,510,185],[1175,505,170]];
+  billows.forEach(([bx,by,r],i)=>{
+    const g=x.createRadialGradient(bx,by,r*0.15,bx,by,r);
+    const a=0.26+ Math.max(0,(bx-660))/560*0.20;
+    g.addColorStop(0,`rgba(216,138,66,${a})`);
+    g.addColorStop(0.65,`rgba(196,112,52,${a*0.72})`);
+    g.addColorStop(1,'rgba(180,96,44,0)');
+    x.fillStyle=g; x.beginPath(); x.arc(bx,by,r,0,7); x.fill();
+  });
+  // darker churning cores + lit rims so it reads as a wall, not fog
+  billows.forEach(([bx,by,r],i)=>{
+    const wob=Math.sin(t*0.9+i*1.7)*7;
+    x.fillStyle='rgba(132,66,30,.20)';
+    x.beginPath(); x.ellipse(bx+18,by+16+wob,r*0.52,r*0.34,0.4,0,7); x.fill();
+    x.strokeStyle='rgba(255,196,120,.26)'; x.lineWidth=5; x.lineCap='round';
+    x.beginPath(); x.arc(bx,by+wob,r*0.62,Math.PI*0.95,Math.PI*1.55); x.stroke();
+  });
+  // dust streaks streaming left off the wall face, past the hero
+  x.lineCap='round';
+  for(let i=0;i<26;i++){
+    const sy=120+DL.rand(i*3+1)*400, sx=800+DL.rand(i*7+2)*430;
+    const len=46+DL.rand(i*5)*90;
+    x.strokeStyle=`rgba(232,160,84,${0.20+DL.rand(i)*0.30})`;
+    x.lineWidth=2.5+DL.rand(i*11)*4;
+    x.beginPath(); x.moveTo(sx,sy);
+    x.quadraticCurveTo(sx-len*0.55,sy-7,sx-len,sy+3); x.stroke();
+  }
+  // CLEAR-AIR CORRIDOR: bright shaft punched through the wall,
+  // from upper-right sky down through the ring toward the hero.
+  const shaft=(w,alpha)=>{
+    const g=x.createLinearGradient(880,60,600,470);
+    g.addColorStop(0,`rgba(255,244,205,${alpha})`);
+    g.addColorStop(0.55,`rgba(190,232,235,${alpha*0.85})`);
+    g.addColorStop(1,`rgba(190,232,235,0)`);
+    x.fillStyle=g; x.beginPath();
+    x.moveTo(880-w,40); x.lineTo(880+w,40);
+    x.lineTo(640+w*0.62,478); x.lineTo(640-w*0.62,478);
+    x.closePath(); x.fill();
+  };
+  shaft(96,0.34); shaft(64,0.44); shaft(36,0.52);
+  x.strokeStyle='rgba(255,248,220,.75)'; x.lineWidth=3; x.lineCap='round';
+  x.beginPath(); x.moveTo(880-70,44); x.lineTo(640-42,472); x.stroke();
+  x.beginPath(); x.moveTo(880+70,44); x.lineTo(640+42,472); x.stroke();
+  // corridor edge curls: dust rolling around the clean slot
+  for(let i=0;i<9;i++){
+    const u=i/8, ex=880+(640-880)*u, ey=70+(470-70)*u, r=20+u*26;
+    [-1,1].forEach(side=>{
+      const cxp=ex+side*(104-u*38), cyp=ey+Math.sin(t*1.3+i)*5;
+      const g=x.createRadialGradient(cxp,cyp,2,cxp,cyp,r);
+      g.addColorStop(0,'rgba(222,146,72,.55)'); g.addColorStop(1,'rgba(222,146,72,0)');
+      x.fillStyle=g; x.beginPath(); x.arc(cxp,cyp,r,0,7); x.fill();
+    });
+  }
+  // label the slot where it exits the wall, clear of panels
+  DL.pill(782,84,150,24,'rgba(10,34,44,.90)','CLEAR-AIR SLOT','#bdeef2',11.5);
+};

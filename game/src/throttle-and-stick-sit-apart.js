@@ -1,15 +1,25 @@
 // Throttle quadrant + stick at bottom right, big and apart (formula 4).
 DL.throttleStick = () => {
   const x = DL.x, S = DL.S;
+  // v18 GLACIERMAIL sliders: THR / FLP / DUST, values causal from state
   DL.panel(922, 606, 196, 84, 'rgba(13,28,46,.96)');
-  DL.txt('THROTTLE', 1020, 622, 11, '#dfe9ee', 'center', 800);
-  DL.txt('FULL', 934, 640, 9.5, DL.C.mute); DL.txt('IDLE', 934, 684, 9.5, DL.C.mute);
-  x.fillStyle = 'rgba(255,255,255,.14)'; x.fillRect(972, 630, 14, 52);
-  const ty = 630 + (1 - S.throttle / 100) * 40;
-  DL.rr(958, ty, 42, 15, 5); x.fillStyle = '#ff7a3c'; x.fill();
-  x.fillStyle = '#37424e'; x.fillRect(958, ty + 6, 42, 3);
-  DL.txt(S.throttle + '%', 1096, 664, 27, '#ffffff', 'right', 900);
-  DL.txt('RPM 19-100', 1096, 680, 10, DL.C.mute, 'right');
+  const sliders = [
+    ['THR', S.throttle, S.throttle + '%', '#ff7a3c'],
+    ['FLP', S.flaps * 50, String(S.flaps), '#4db8e8'],
+    ['DUST', S.filter, Math.round(S.filter) + '%', '#e8a34c'],
+  ];
+  sliders.forEach(([label, pct, val, color], i) => {
+    const sx = 956 + i * 62;
+    DL.txt(label, sx, 622, 11, '#dfe9ee', 'center', 900);
+    x.fillStyle = 'rgba(255,255,255,.14)'; x.fillRect(sx - 5, 630, 10, 40);
+    x.fillStyle = color;
+    const fillH = Math.min(100, Math.max(0, pct)) / 100 * 40;
+    x.fillRect(sx - 5, 670 - fillH, 10, fillH);
+    const ty = 630 + (1 - Math.min(100, Math.max(0, pct)) / 100) * 32;
+    DL.rr(sx - 17, ty, 34, 13, 5); x.fillStyle = color; x.fill();
+    x.fillStyle = '#10161c'; x.fillRect(sx - 17, ty + 5, 34, 3);
+    DL.txt(val, sx, 686, 11.5, '#ffffff', 'center', 900);
+  });
   DL.panel(1128, 606, 140, 84, 'rgba(13,28,46,.96)');
   DL.txt('STICK', 1198, 622, 11, '#dfe9ee', 'center', 800);
   x.strokeStyle = 'rgba(255,255,255,.28)'; x.lineWidth = 1.4;

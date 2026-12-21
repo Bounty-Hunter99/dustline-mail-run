@@ -10,8 +10,9 @@ DL.drawCover = () => {
   DL.drawVillage(336, 502, 0.5);
   DL.drawTrain(508);
   DL.drawDustParticles();
-  DL.drawRing(640, 240, 88);
-  DL.drawHero(640 + S.bank * 1.2, 412, 0.94, S.bank * 0.55);
+  DL.drawDustWall(); // v18: wall + clear-air corridor, verb in scene
+  DL.drawRing(640, 236, 84);
+  DL.drawHero(640, 404, 0.94, -4); // v19: hero upright, slight bank only — v18 -13deg read as falling
   DL.drawTopStrip();
   DL.drawTitleBlock();
   DL.drawHeadingTape(640, 34);
@@ -20,7 +21,7 @@ DL.drawCover = () => {
   DL.txt(`SORTIE ${S.sortie}/9 - ${DL.sortieName().toUpperCase()}`, 28, 174, 14, '#ffffff', 'left', 900);
   DL.txt('par 6:40 - pay 1,450 - 34 km - score ' + DL.fmt(S.score), 28, 192, 11.5, DL.C.mute);
   DL.txt('✓ Depart Kestrel Flat - cargo 54 kg', 28, 212, 12, '#e6eef4');
-  DL.txt('✓ Cross the dust band - power 96 → 57%', 28, 230, 12, '#e6eef4');
+  DL.txt('○ Punch the wall - power 68 → 57%', 28, 230, 12, '#ffd9a8');
   DL.txt(`○ Rings ${S.ring}/${S.rings} through the canyon - chain x${S.chain}`, 28, 248, 12, '#e6eef4');
   DL.drawDecisions(14, 262, 304);
   DL.panel(14, 418, 304, 80);

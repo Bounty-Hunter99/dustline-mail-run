@@ -67,5 +67,4 @@ DL.drawTrain = (railY = 508) => {
     x.beginPath(); x.arc(wx, railY - 2, 2.6, 0, 7);
     x.fillStyle = '#c9d4dc'; x.fill(); x.fillStyle = '#232a30';
   });
-  DL.txt('RED MESA FREIGHT', lx + 12, railY - 48, 8.5, '#f7ecd4', 'center', 800);
 };

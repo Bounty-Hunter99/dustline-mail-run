@@ -30,7 +30,7 @@ DL.drawFooter = () => {
 };
 DL.drawTitleBlock = () => {
   DL.txt('DUSTLINE', 18, 74, 46, '#ffffff', 'left', 900);
-  DL.rr(18, 84, 252, 26, 6); DL.x.fillStyle = 'rgba(10,22,38,.92)'; DL.x.fill();
-  DL.txt('dust cuts your power 96% → 57%', 28, 102, 15, '#ffffff', 'left', 800);
+  DL.rr(18, 84, 330, 26, 6); DL.x.fillStyle = 'rgba(10,22,38,.92)'; DL.x.fill();
+  DL.txt('dust cuts power 96% → 57% after the wall', 28, 102, 14.5, '#ffffff', 'left', 800);
   DL.pill(18, 116, 232, 24, DL.C.orange, 'PUNCH LOW OR CLIMB OVER', '#10161c', 13);
 };

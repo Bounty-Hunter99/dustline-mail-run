@@ -50,7 +50,6 @@ DL.drawTower = (a, baseY, s = 1) => {
   if (blink) DL.glowDot(a + 18 * s, baseY - 198 * s, 4.2 * s, 'rgba(255,80,60,.95)');
   else { x.beginPath(); x.arc(a + 18 * s, baseY - 198 * s, 4 * s, 0, 7);
     x.fillStyle = '#a83a2c'; x.fill(); }
-  DL.txt('KESTREL TWR', a, baseY + 18 * s, 10.5 * s, '#f7ecd4', 'center', 900);
 };
 
 // Windsock streaming in the 250/14 crosswind, orange/white bands, flap.
@@ -77,7 +76,7 @@ DL.drawWindsock = (a, baseY, s = 1) => {
   });
   x.beginPath(); x.arc(a, baseY - 106 * s, 8 * s, 0, 7);
   x.strokeStyle = '#37424e'; x.lineWidth = 2.6 * s; x.stroke();
-  DL.txt('250/14G20', a + 34 * s, baseY + 18 * s, 10.5 * s, '#f7ecd4', 'center', 900);
+  DL.txt('WIND 250/14G20', a + 34 * s, baseY + 18 * s, 10.5 * s, '#f7ecd4', 'center', 900);
   void flap;
 };
 
